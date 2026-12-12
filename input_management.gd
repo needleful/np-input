@@ -86,7 +86,10 @@ func set_mouse_mode(m: Input.MouseMode):
 		Input.mouse_mode = m
 
 func _refresh_prompts():
-	get_tree().call_group('input_prompt', '_refresh')
+	if prompts != PromptMode.Keyboard:
+		gamepad_mode = prompts
+	if is_inside_tree():
+		get_tree().call_group('input_prompt', '_refresh')
 
 func _fixed_process(delta: float):
 	for e in input_buffer.keys():
@@ -107,14 +110,12 @@ func detect_gamepad_type(device: int) -> PromptMode:
 		type = PromptMode.GenericGamepad
 	known_devices[dname] = type
 	print('New controler: %d (%s: %s)' % [device, dname, PromptMode.keys()[type]])
-	if prompt_mode <= PromptMode.Keyboard:
-		gamepad_mode = type
 	return type
 
-func set_prompt_mode(mode: int):
+func set_prompt_mode(mode: PromptMode):
 	prompt_mode = mode as PromptMode
-	if prompt_mode > PromptMode.Keyboard:
-		gamepad_mode = prompt_mode
+	if prompt_mode != PromptMode.AutoDetect:
+		prompts = prompt_mode
 	_refresh_prompts()
 
 func reset(key: String):

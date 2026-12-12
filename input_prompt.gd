@@ -31,7 +31,10 @@ const required_text = {
 		'axis4':'ZL',
 		'axis5':'ZR',
 	},
-	IG.XBox: {},
+	IG.XBox: {
+		'gamepad4':'Select',
+		'gamepad6':'Start',
+	},
 	IG.GenericGamepad: {
 		'gamepad4':'Select',
 		'gamepad6':'Start',
